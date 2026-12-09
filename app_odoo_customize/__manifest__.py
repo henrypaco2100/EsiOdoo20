@@ -1,6 +1,6 @@
 {
  'name': 'ESI - Limpieza avanzada de base de pruebas',
- 'version': '20.0.3.3.1',
+ 'version': '20.0.3.3.2',
  'category': 'Administration',
  'summary': 'Limpieza selectiva y reinicio de datos de pruebas por sucursal',
  'author': 'ESI', 'license': 'LGPL-3',

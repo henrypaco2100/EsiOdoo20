@@ -1,7 +1,7 @@
 <odoo>
  <record id="cleanup_uom_form" model="ir.ui.view"><field name="name">esi.cleanup.uom.form</field><field name="model">esi.cleanup.uom</field>
  <field name="arch" type="xml"><form string="Corregir unidades tras reinicio">
-  <p>Conserva el producto y sus variantes. Revisa referencias de todas las sucursales antes de cambiar la unidad. No convierte cantidades ni elimina documentos.</p>
+  <p>Conserva el producto y sus variantes. Revisa referencias de todas las sucursales antes de cambiar la unidad. Conserva las recetas y sus cantidades: corrige su unidad junto con la del producto. No convierte paquetes a unidades ni elimina recetas.</p>
   <group><field name="product_tmpl_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="target_uom_id" options="{'no_create': True}"/></group>
   <field name="diagnosis" nolabel="1"/>
   <footer><button name="action_review" type="object" string="Revisar referencias"/><button name="action_apply" type="object" string="Aplicar unidad correcta" class="btn-primary"/><button special="cancel" string="Cerrar"/></footer>

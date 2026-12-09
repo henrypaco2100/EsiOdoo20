@@ -12,7 +12,8 @@ OPERATIONS = {
     'purchases': [('purchase.order.line', []), ('purchase.order', [])],
     'pos': [('pos.payment', []), ('pos.order.line', []), ('pos.order', []), ('pos.session', [])],
     'manufacturing': [('mrp.production', []), ('mrp.workorder', []), ('mrp.unbuild', [])],
-    'inventory': [('stock.move.line', []), ('stock.move', []), ('stock.picking', []), ('stock.scrap', []), ('stock.quant', []), ('stock.lot', [])],
+    'valuation': [('product.value', [])],
+    'inventory': [('product.value', []), ('stock.move.line', []), ('stock.move', []), ('stock.picking', []), ('stock.scrap', []), ('stock.quant', []), ('stock.lot', [])],
     'accounting': [('account.payment', []), ('account.move', [])],
     'expenses': [('hr.expense', []), ('hr.expense.sheet', [])],
     'projects': [('project.task', []), ('project.project', [])],
@@ -32,6 +33,7 @@ class EsiCleanupProfile(models.Model):
     purchases = fields.Boolean(string='Compras')
     pos = fields.Boolean(string='Punto de venta')
     manufacturing = fields.Boolean(string='Fabricación')
+    valuation = fields.Boolean(string='Ajustes de valoración (Odoo 20)', help='Elimina el historial product.value de las sucursales seleccionadas. Conserva productos, recetas y su costo actual.')
     inventory = fields.Boolean(string='Movimientos e inventario')
     accounting = fields.Boolean(string='Asientos y facturas')
     expenses = fields.Boolean(string='Gastos')
@@ -147,7 +149,7 @@ class EsiCleanupProfile(models.Model):
                 continue
             Model = self.env[name].sudo().with_context(active_test=False, allowed_company_ids=companies)
             if 'company_id' in Model._fields:
-                if category in ('products', 'bom', 'contacts', 'dashboards') and self.scope == 'all' and set(companies) == set(self.env['res.company'].sudo().search([]).ids):
+                if (category in ('products', 'bom', 'contacts', 'dashboards') or name == 'product.value') and self.scope == 'all' and set(companies) == set(self.env['res.company'].sudo().search([]).ids):
                     domain = ['|', ('company_id', '=', False), ('company_id', 'in', companies)] + domain
                 else:
                     domain = [('company_id', 'in', companies)] + domain
@@ -364,7 +366,7 @@ class EsiCleanupProfile(models.Model):
         self.write({'report_text': '\n'.join(lines), 'confirmation': False, 'state': 'done', 'last_run': fields.Datetime.now()})
         return self._reopen()
 
-    @api.onchange('mode', 'scope', 'company_ids', 'product_ids', 'sale_status', 'specific_record_ids', 'additional_model', 'sales', 'purchases', 'pos', 'manufacturing', 'inventory', 'accounting', 'expenses', 'projects', 'quality', 'products', 'bom', 'contacts', 'dashboards')
+    @api.onchange('mode', 'scope', 'company_ids', 'product_ids', 'sale_status', 'specific_record_ids', 'additional_model', 'sales', 'purchases', 'pos', 'manufacturing', 'inventory', 'valuation', 'accounting', 'expenses', 'projects', 'quality', 'products', 'bom', 'contacts', 'dashboards')
     def _onchange_options(self):
         self.state = 'draft'
         self.preview_text = False
