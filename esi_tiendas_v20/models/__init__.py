@@ -6,3 +6,4 @@ from . import purchase_order
 from . import account_move
 from . import integration
 from . import product_uom
+from . import account_label
