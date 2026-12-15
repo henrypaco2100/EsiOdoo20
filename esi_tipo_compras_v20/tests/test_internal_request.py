@@ -43,3 +43,11 @@ class TestInternalRequest(TransactionCase):
         text = html.decode() if isinstance(html, bytes) else html
         self.assertIn('SOLICITUD INTERNA DE COMPRA', text)
         self.assertIn(request.name, text)
+
+    def test_sic_numbering(self):
+        requests = self.env['esi.purchase.request'].create([
+            {'area': 'ALMACÉN'}, {'area': 'PRODUCCIÓN', 'name': 'Nuevo'},
+        ])
+        for request in requests:
+            self.assertRegex(request.name, r'^SIC[0-9]{5,}$')
+        self.assertNotEqual(requests[0].name, requests[1].name)

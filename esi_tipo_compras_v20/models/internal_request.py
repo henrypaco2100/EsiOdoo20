@@ -51,13 +51,20 @@ class InternalRequest(models.Model):
         self.purchase_type_id = False
         self.picking_type_id = self.env['stock.picking.type'].search([('code', '=', 'incoming'), ('company_id', '=', self.company_id.id)], limit=1)
 
+    @api.model
+    def _next_sic_name(self):
+        sequence = self.env.ref('esi_tipo_compras_v20.seq_internal_request', raise_if_not_found=False)
+        if not sequence or not sequence.active:
+            raise UserError(_('No está disponible la secuencia de solicitudes internas. Actualice el módulo Tipo de Compras.'))
+        return sequence.next_by_id()
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get('state', 'draft') != 'draft':
                 raise UserError(_('Las solicitudes nuevas deben crearse en borrador.'))
-            if vals.get('name', 'Nuevo') == 'Nuevo':
-                vals['name'] = self.env['ir.sequence'].next_by_code('esi.purchase.request') or 'Nuevo'
+            if not vals.get('name') or vals.get('name') in ('Nuevo', 'New', '/'):
+                vals['name'] = self._next_sic_name()
         return super().create(vals_list)
 
     def write(self, vals):
