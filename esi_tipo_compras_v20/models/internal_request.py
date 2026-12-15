@@ -230,7 +230,10 @@ class InternalRequest(models.Model):
         sheet.set_paper(9); sheet.set_landscape(); sheet.fit_to_pages(1, 0)
         sheet.print_area(0, 0, row, 7)
         book.close()
-        attachment = self.env['ir.attachment'].create({'name': self.name.replace('/', '-') + '.xlsx', 'type': 'binary', 'datas': base64.b64encode(stream.getvalue()), 'res_model': self._name, 'res_id': self.id, 'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+        payload = stream.getvalue()
+        if not payload:
+            raise UserError(_('No se pudo generar el contenido del Excel.'))
+        attachment = self.env['ir.attachment'].create({'name': self.name.replace('/', '-') + '.xlsx', 'type': 'binary', 'raw': payload, 'res_model': self._name, 'res_id': self.id, 'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
         return {'type': 'ir.actions.act_url', 'url': '/web/content/%s?download=true' % attachment.id, 'target': 'self'}
 
 

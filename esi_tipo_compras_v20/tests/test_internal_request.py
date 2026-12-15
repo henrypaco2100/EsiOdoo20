@@ -51,3 +51,14 @@ class TestInternalRequest(TransactionCase):
         for request in requests:
             self.assertRegex(request.name, r'^SIC[0-9]{5,}$')
         self.assertNotEqual(requests[0].name, requests[1].name)
+
+    def test_excel_attachment_has_content(self):
+        request = self.env['esi.purchase.request'].create({'area': 'ALMACÉN'})
+        request.action_excel()
+        attachment = self.env['ir.attachment'].search([
+            ('res_model', '=', request._name), ('res_id', '=', request.id),
+            ('mimetype', '=', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
+        ], order='id desc', limit=1)
+        self.assertTrue(attachment)
+        self.assertGreater(attachment.file_size, 1000)
+        self.assertTrue(attachment.raw)
