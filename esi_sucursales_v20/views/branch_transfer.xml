@@ -1,0 +1,17 @@
+<odoo>
+ <record id="picking_branch_transfer" model="ir.ui.view">
+ <field name="name">stock.picking.esi.branch.transfer</field><field name="model">stock.picking</field>
+ <field name="inherit_id" ref="stock.view_picking_form"/>
+ <field name="arch" type="xml">
+  <xpath expr="//field[@name='picking_type_id'][@options]" position="after">
+   <field name="esi_transfer_source_id" readonly="1" invisible="not esi_transfer_source_id"/>
+   <field name="esi_transfer_company_id" invisible="picking_type_code != 'internal' or esi_transfer_source_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+   <field name="esi_transfer_location_id" invisible="not esi_transfer_company_id" required="esi_transfer_company_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+  </xpath>
+  <xpath expr="//div[@name='button_box']" position="inside">
+   <button name="action_esi_transfer_receipts" type="object" class="oe_stat_button" icon="fa-exchange" invisible="esi_transfer_receipt_count == 0">
+    <field name="esi_transfer_receipt_count" widget="statinfo" string="Recepción de sucursal"/>
+   </button>
+  </xpath>
+ </field></record>
+</odoo>
