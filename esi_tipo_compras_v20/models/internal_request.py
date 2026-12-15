@@ -1,9 +1,13 @@
 import base64
 import io
+import logging
 from collections import defaultdict
 
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
+
+
+_logger = logging.getLogger(__name__)
 
 
 class InternalRequest(models.Model):
@@ -151,6 +155,31 @@ class InternalRequest(models.Model):
             company = company.parent_id
         return company
 
+    def _excel_logo(self):
+        """Return a normalized PNG and dimensions; branding must not block export."""
+        self.ensure_one()
+        source = self._report_company().logo
+        if not source:
+            return False
+        try:
+            from PIL import Image
+            raw = base64.b64decode(source)
+            if b'<svg' in raw[:4096].lower():
+                try:
+                    import cairosvg
+                except ImportError:
+                    _logger.warning('Excel logo omitted: SVG conversion requires cairosvg')
+                    return False
+                raw = cairosvg.svg2png(bytestring=raw, output_width=300, output_height=180)
+            with Image.open(io.BytesIO(raw)) as picture:
+                picture.load()
+                png = io.BytesIO()
+                picture.convert('RGBA').save(png, format='PNG')
+                return png.getvalue(), picture.width, picture.height
+        except Exception as error:
+            _logger.warning('Excel logo omitted: unsupported or invalid image (%s)', type(error).__name__)
+            return False
+
     def action_excel(self):
         self.ensure_one()
         self.check_access('read')
@@ -165,12 +194,11 @@ class InternalRequest(models.Model):
         sheet.set_column('A:A', 5); sheet.set_column('B:B', 12); sheet.set_column('C:C', 43)
         sheet.set_column('D:E', 17); sheet.set_column('F:G', 14); sheet.set_column('H:H', 29)
         branding = self._report_company()
-        if branding.logo:
-            from PIL import Image
-            logo = base64.b64decode(branding.logo)
-            with Image.open(io.BytesIO(logo)) as picture:
-                scale = min(100 / picture.width, 65 / picture.height)
-            sheet.insert_image('A1', 'logo.png', {'image_data': io.BytesIO(logo), 'x_scale': scale, 'y_scale': scale, 'object_position': 1})
+        logo = self._excel_logo()
+        if logo:
+            data, width, height = logo
+            scale = min(100 / width, 65 / height)
+            sheet.insert_image('A1', 'logo.png', {'image_data': io.BytesIO(data), 'x_scale': scale, 'y_scale': scale, 'object_position': 1})
         sheet.merge_range('C1:H1', 'Matriz: ' + branding.name, title)
         sheet.merge_range('C2:H2', 'BIENES Y SUMINISTROS', title)
         sheet.merge_range('C3:H3', 'SOLICITUD INTERNA DE COMPRA', title)
