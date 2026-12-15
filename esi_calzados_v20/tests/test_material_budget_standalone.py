@@ -35,7 +35,10 @@ class Moves(list):
 
 class Env:
     def __init__(self, company, lines): self.companies = [company]; self.lines = lines
-    def __getitem__(self, key): return self
+    def __getitem__(self, key):
+        if key == 'esi.purchase.request.line':
+            return N(search=lambda domain: [])
+        return self
     def search(self, domain): self.domain = domain; return self.lines
 
 class Order:

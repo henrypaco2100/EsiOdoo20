@@ -1,3 +1,5 @@
 id,name,model_id:id,group_id:id,operation,domain
 access_esi_purchase_type_user,esi.purchase.type.user,model_esi_purchase_type,purchase.group_purchase_user,r,
 access_esi_purchase_type_manager,esi.purchase.type.manager,model_esi_purchase_type,purchase.group_purchase_manager,crud,
+access_internal_request_user,internal.request.user,model_esi_purchase_request,purchase.group_purchase_user,crud,
+access_internal_request_line_user,internal.request.line.user,model_esi_purchase_request_line,purchase.group_purchase_user,crud,

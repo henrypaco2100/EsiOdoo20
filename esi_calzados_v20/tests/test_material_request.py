@@ -35,3 +35,22 @@ class TestMaterialRequest(TransactionCase):
         order = self.env['purchase.order'].create({'esi_material_request': True})
         with self.assertRaises(ValidationError), self.cr.savepoint():
             order.state = 'purchase'
+
+    def test_internal_request_preserves_manufacturing_link(self):
+        finished = self.env['product.product'].create({'name': 'Calzado solicitud prueba'})
+        material = self.env['product.product'].create({'name': 'Insumo solicitud prueba', 'purchase_ok': True})
+        mo = self.env['mrp.production'].create({'product_id': finished.id, 'product_qty': 1, 'uom_id': finished.uom_id.id})
+        vendor = self.env['res.partner'].create({'name': 'Proveedor solicitud interna'})
+        request = self.env['esi.purchase.request'].create({
+            'area': 'Producción', 'company_id': mo.company_id.id,
+            'esi_material_production_id': mo.id,
+            'line_ids': [Command.create({'product_id': material.id,
+                'description': material.name, 'vendor_id': vendor.id,
+                'quantity': 5, 'uom_id': material.uom_id.id, 'price_unit': 3})],
+        })
+        request.action_confirm()
+        self.assertEqual(request.order_ids.order_line.esi_material_production_id, mo)
+        self.assertEqual(request.order_ids.state, 'draft')
+        self.assertIn(request, mo.esi_internal_request_ids)
+        request.action_confirm()
+        self.assertEqual(len(request.order_ids), 1)

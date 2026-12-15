@@ -130,6 +130,14 @@ class Production(models.Model):
             ('order_id.state', 'in', ['draft', 'sent', 'to approve', 'purchase', 'done'])])
         for line in purchases:
             pending[line.product_id.id] += line.uom_id._compute_quantity(max(0, line.product_qty - line.qty_received), line.product_id.uom_id, round=False)
+        # Draft internal requests cover a need before any RFQ exists. Once
+        # confirmed, only their linked purchase lines count (never both).
+        requests = self.env['esi.purchase.request.line'].search([
+            ('request_id.esi_material_production_id', '=', self.id),
+            ('request_id.state', '=', 'draft'), ('company_id', '=', self.company_id.id)])
+        for line in requests:
+            pending[line.product_id.id] += line.uom_id._compute_quantity(
+                line.quantity, line.product_id.uom_id, round=False)
         rows = []
         products = moves.product_id
         if draft_demand:
@@ -160,7 +168,7 @@ class Production(models.Model):
                 'reserved_qty': row['reserved'], 'free_qty': row['free'], 'pending_qty': row['pending'],
                 'quantity': row['shortage'], 'supplier_id': sellers[:1].partner_id.id}))
         if not lines:
-            raise UserError(_('No hay faltantes por comprar. La necesidad está cubierta por reservas, stock libre o compras vinculadas.'))
+            raise UserError(_('No hay faltantes por solicitar. La necesidad está cubierta por reservas, stock libre, solicitudes internas o compras vinculadas.'))
         wizard = self.env['esi.material.purchase'].create({'production_id': self.id, 'line_ids': lines})
         return {'type': 'ir.actions.act_window', 'res_model': wizard._name, 'res_id': wizard.id,
             'name': _('Comprar materiales faltantes'), 'view_mode': 'form', 'target': 'new'}
@@ -212,21 +220,27 @@ class MaterialPurchase(models.TransientModel):
             grouped[supplier.id or False].append(row)
         if not grouped:
             raise UserError(_('No hay materiales seleccionados pendientes de compra.'))
-        orders = self.env['purchase.order']
+        commands = []
         for partner_id, rows in grouped.items():
-            order = self.env['purchase.order'].with_company(mo.company_id).create({
-                'partner_id': partner_id, 'company_id': mo.company_id.id,
-                'esi_material_request': True,
-                'origin': mo.name, 'picking_type_id': warehouse.in_type_id.id})
             for row in rows:
                 product = row['product']
-                self.env['purchase.order.line'].with_company(mo.company_id).create({
-                    'order_id': order.id, 'product_id': product.id,
-                    'product_qty': row['shortage'], 'uom_id': product.uom_id.id,
-                    'esi_material_production_id': mo.id})
-            orders |= order
-        return {'type': 'ir.actions.act_window', 'name': _('Solicitudes de presupuesto'),
-            'res_model': 'purchase.order', 'view_mode': 'list,form', 'domain': [('id', 'in', orders.ids)]}
+                commands.append(Command.create({
+                    'product_id': product.id, 'description': product.display_name,
+                    'quantity': row['shortage'], 'uom_id': product.uom_id.id,
+                    'vendor_id': partner_id,
+                    'price_unit': product.with_company(mo.company_id).standard_price,
+                }))
+        request = self.env['esi.purchase.request'].with_company(mo.company_id).create({
+            'company_id': mo.company_id.id, 'area': _('Producción'),
+            'requirement': _('Materiales faltantes de fabricación'),
+            'project': mo.name, 'charge_to': 'raw',
+            'date_required': mo.date_start or fields.Datetime.now(),
+            'picking_type_id': warehouse.in_type_id.id,
+            'esi_material_production_id': mo.id, 'line_ids': commands,
+        })
+        return {'type': 'ir.actions.act_window', 'name': _('Solicitud interna de compra'),
+            'res_model': request._name, 'res_id': request.id, 'view_mode': 'form', 'target': 'current'}
+
 
 
 class MaterialPurchaseLine(models.TransientModel):
