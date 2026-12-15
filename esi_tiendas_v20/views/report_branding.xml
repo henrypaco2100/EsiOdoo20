@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <template id="report_branding_standard" inherit_id="web.external_layout_standard" priority="99">
+    <xpath expr="//img[contains(@class, 'o_company_logo')]" position="attributes">
+      <attribute name="t-att-src">image_data_uri(company._esi_report_matrix().logo or company.logo)</attribute>
+      <attribute name="t-if">company._esi_report_matrix().logo or company.logo</attribute>
+    </xpath>
+    <xpath expr="//td[@t-if='company.logo']" position="attributes">
+      <attribute name="t-if">company._esi_report_matrix().logo or company.logo</attribute>
+    </xpath>
+  </template>
+  <template id="report_branding_wave" inherit_id="web.external_layout_wave" priority="99">
+    <xpath expr="//img[contains(@class, 'o_company_logo')]" position="attributes">
+      <attribute name="t-att-src">image_data_uri(company._esi_report_matrix().logo or company.logo)</attribute>
+      <attribute name="t-if">company._esi_report_matrix().logo or company.logo</attribute>
+    </xpath>
+  </template>
+  <template id="report_branding_bubble" inherit_id="web.external_layout_bubble" priority="99">
+    <xpath expr="//img[contains(@class, 'o_company_logo')]" position="attributes">
+      <attribute name="t-att-src">image_data_uri(company._esi_report_matrix().logo or company.logo)</attribute>
+      <attribute name="t-if">company._esi_report_matrix().logo or company.logo</attribute>
+    </xpath>
+  </template>
+  <template id="report_branding_folder" inherit_id="web.external_layout_folder" priority="99">
+    <xpath expr="//img[contains(@class, 'o_company_logo')]" position="attributes">
+      <attribute name="t-att-src">image_data_uri(company._esi_report_matrix().logo or company.logo)</attribute>
+      <attribute name="t-if">company._esi_report_matrix().logo or company.logo</attribute>
+    </xpath>
+  </template>
+  <template id="report_branding_center" inherit_id="web.external_layout_center" priority="99">
+    <xpath expr="//img[contains(@class, 'o_company_logo')]" position="attributes">
+      <attribute name="t-att-src">image_data_uri(company._esi_report_matrix().logo or company.logo)</attribute>
+      <attribute name="t-if">company._esi_report_matrix().logo or company.logo</attribute>
+    </xpath>
+  </template>
+  <template id="report_branding_dual" inherit_id="web.external_layout_dual" priority="99">
+    <xpath expr="//img[contains(@class, 'o_company_logo')]" position="attributes">
+      <attribute name="t-att-src">image_data_uri(company._esi_report_matrix().logo or company.logo)</attribute>
+      <attribute name="t-if">company._esi_report_matrix().logo or company.logo</attribute>
+    </xpath>
+  </template>
+  <template id="report_branding_lines" inherit_id="web.external_layout_lines" priority="99">
+    <xpath expr="//img[contains(@class, 'o_company_logo')]" position="attributes">
+      <attribute name="t-att-src">image_data_uri(company._esi_report_matrix().logo or company.logo)</attribute>
+      <attribute name="t-if">company._esi_report_matrix().logo or company.logo</attribute>
+    </xpath>
+  </template>
+  <template id="report_branding_compact" inherit_id="web.external_layout_compact" priority="99">
+    <xpath expr="//img[contains(@class, 'o_company_logo')]" position="attributes">
+      <attribute name="t-att-src">image_data_uri(company._esi_report_matrix().logo or company.logo)</attribute>
+      <attribute name="t-if">company._esi_report_matrix().logo or company.logo</attribute>
+    </xpath>
+  </template>
+  <template id="report_branding_labels" inherit_id="web.company_address_list" priority="99">
+    <xpath expr="//ul[@name='company_address_list']" position="before">
+      <div class="mb-1">
+        <div>
+          <strong>Matriz: </strong>
+          <span t-out="company._esi_report_matrix().name"/>
+        </div>
+        <div t-if="company.parent_id">
+          <strong>Sucursal: </strong>
+          <span t-out="company.name"/>
+        </div>
+      </div>
+    </xpath>
+  </template>
+  <template id="report_branding_internal" inherit_id="web.internal_layout" priority="99">
+    <xpath expr="//span[@t-out='company.name']" position="replace">
+      <span t-out="'Matriz: %s%s' % (company._esi_report_matrix().name, (' / Sucursal: ' + company.name) if company.parent_id else '')"/>
+    </xpath>
+  </template>
+<template id="report_branding_picking" inherit_id="stock.report_picking" priority="99"><xpath expr="//div[@class='page']/div[1]" position="before"><div class="row mb-3" style="page-break-inside:avoid"><t t-set="matrix" t-value="o.company_id._esi_report_matrix()"/><div class="col-3"><img t-if="matrix.logo or o.company_id.logo" t-att-src="image_data_uri(matrix.logo or o.company_id.logo)" style="max-height:70px;max-width:160px" alt="Logo matriz"/></div><div class="col-9 text-end"><div><strong>Matriz: </strong><span t-out="matrix.name"/></div><div t-if="matrix.id != o.company_id.id"><strong>Sucursal: </strong><span t-field="o.company_id.name"/></div></div></div></xpath></template></odoo>
