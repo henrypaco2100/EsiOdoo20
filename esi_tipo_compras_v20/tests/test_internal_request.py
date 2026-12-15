@@ -28,12 +28,11 @@ class TestInternalRequest(TransactionCase):
         with self.assertRaises(UserError):
             request.line_ids[0].write({'quantity': 9})
 
-    def test_incomplete_vendor_keeps_request_in_draft(self):
+    def test_no_vendor_confirms_without_purchase(self):
         product = self.env['product.product'].create({'name': 'SIC incomplete'})
         request = self.env['esi.purchase.request'].create({'area': 'ALMACÉN', 'line_ids': [Command.create({'product_id': product.id, 'description': 'Sin proveedor', 'quantity': 1, 'uom_id': product.uom_id.id})]})
-        with self.assertRaises(UserError):
-            request.action_confirm()
-        self.assertEqual(request.state, 'draft')
+        request.action_confirm()
+        self.assertEqual(request.state, 'confirmed')
         self.assertFalse(request.order_ids)
 
     def test_internal_request_report_renders_html(self):

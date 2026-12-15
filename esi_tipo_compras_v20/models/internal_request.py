@@ -100,15 +100,16 @@ class InternalRequest(models.Model):
                 raise UserError(_('Agregue al menos un producto.'))
             groups = defaultdict(list)
             for line in rec.line_ids:
-                if not line.product_id or not line.vendor_id or line.quantity <= 0:
-                    raise UserError(_('Cada línea necesita producto, proveedor y cantidad mayor que cero.'))
+                if not line.product_id or line.quantity <= 0:
+                    raise UserError(_('Cada línea necesita producto y cantidad mayor que cero.'))
                 if line.price_unit < 0:
                     raise UserError(_('El precio estimado no puede ser negativo.'))
                 if line.product_id.company_id and line.product_id.company_id != rec.company_id:
                     raise UserError(_('Un producto pertenece a otra sucursal.'))
                 if not line.uom_id._has_common_reference(line.product_id.uom_id):
                     raise UserError(_('La unidad debe compartir la referencia de conversión del producto.'))
-                groups[line.vendor_id.id].append(line)
+                if line.vendor_id:
+                    groups[line.vendor_id.id].append(line)
             for vendor_id, lines in groups.items():
                 order = self.env['purchase.order'].with_company(rec.company_id).create({
                     'partner_id': vendor_id, 'company_id': rec.company_id.id,
@@ -120,7 +121,7 @@ class InternalRequest(models.Model):
                 for line in lines:
                     self.env['purchase.order.line'].with_company(rec.company_id).create(rec._prepare_purchase_line_values(line, order))
             super(InternalRequest, rec).write({'state': 'confirmed'})
-            rec.message_post(body=_('Se generaron solicitudes de cotización en borrador agrupadas por proveedor.'))
+            rec.message_post(body=_('Solicitud confirmada. Solo se generaron compras para las líneas con proveedor; las líneas sin proveedor se conservaron sin generar compra.'))
         return True
 
     def _prepare_purchase_line_values(self, line, order):
@@ -163,7 +164,16 @@ class InternalRequest(models.Model):
             return False
         try:
             from PIL import Image
-            raw = base64.b64decode(source)
+            # Odoo 20 BinaryValue contains original bytes, not Base64.
+            if hasattr(source, 'content'):
+                raw = source.content
+            elif isinstance(source, str):
+                raw = base64.b64decode(source.split(',', 1)[-1])
+            else:
+                raw = bytes(source)
+                # Compatibility with older integrations returning Base64 bytes.
+                if raw.startswith((b'iVBOR', b'/9j/', b'UklGR', b'R0lG', b'PHN2Z', b'PD94b')):
+                    raw = base64.b64decode(raw)
             if b'<svg' in raw[:4096].lower():
                 try:
                     import cairosvg
