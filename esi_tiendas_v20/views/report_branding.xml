@@ -58,11 +58,7 @@
           <strong>Matriz: </strong>
           <span t-out="company._esi_report_matrix().name"/>
         </div>
-        <div t-if="company.parent_id">
-          <strong>Sucursal: </strong>
-          <span t-out="company.name"/>
         </div>
-      </div>
     </xpath>
   </template>
   <template id="report_branding_internal" inherit_id="web.internal_layout" priority="99">
