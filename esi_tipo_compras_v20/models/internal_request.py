@@ -13,13 +13,13 @@ class InternalRequest(models.Model):
     _check_company_auto = True
     _order = 'date_request desc, id desc'
 
-    name = fields.Char(default='Nuevo', readonly=True, copy=False, index=True)
-    state = fields.Selection([('draft', 'Borrador'), ('confirmed', 'Confirmada'), ('cancel', 'Cancelada')], default='draft', required=True, tracking=True, copy=False)
-    company_id = fields.Many2one('res.company', required=True, default=lambda s: s.env.company, index=True)
-    currency_id = fields.Many2one(related='company_id.currency_id')
-    requester_id = fields.Many2one('res.users', required=True, default=lambda s: s.env.user)
-    date_request = fields.Date(required=True, default=fields.Date.context_today)
-    date_required = fields.Datetime(required=True, default=fields.Datetime.now)
+    name = fields.Char(default='Nuevo', readonly=True, copy=False, index=True, string='Folio')
+    state = fields.Selection([('draft', 'Borrador'), ('confirmed', 'Confirmada'), ('cancel', 'Cancelada')], default='draft', required=True, tracking=True, copy=False, string='Estado')
+    company_id = fields.Many2one('res.company', required=True, default=lambda s: s.env.company, index=True, string='Sucursal')
+    currency_id = fields.Many2one(related='company_id.currency_id', string='Moneda')
+    requester_id = fields.Many2one('res.users', required=True, default=lambda s: s.env.user, string='Solicitante')
+    date_request = fields.Date(required=True, default=fields.Date.context_today, string='Fecha de solicitud')
+    date_required = fields.Datetime(required=True, default=fields.Datetime.now, string='Fecha requerida')
     area = fields.Char(string='Área solicitante', required=True)
     requirement = fields.Char(string='Tipo de requerimiento', default='REQUERIMIENTO GENERAL', required=True)
     charge_to = fields.Selection([('raw', 'Materia prima'), ('machinery', 'Maquinarias y repuestos'), ('other', 'Otros')], string='Con cargo a', default='raw')
@@ -33,7 +33,7 @@ class InternalRequest(models.Model):
     purchase_type_id = fields.Many2one('esi.purchase.type', string='Tipo de compra', check_company=True, domain="[('company_id', '=', company_id)]")
     line_ids = fields.One2many('esi.purchase.request.line', 'request_id', string='Productos', copy=True)
     order_ids = fields.One2many('purchase.order', 'esi_internal_request_id', string='Compras generadas')
-    order_count = fields.Integer(compute='_compute_order_count')
+    order_count = fields.Integer(compute='_compute_order_count', string='Compras generadas')
     amount_total = fields.Monetary(compute='_compute_total', string='Total estimado')
 
     @api.depends('order_ids')
@@ -205,15 +205,15 @@ class InternalRequestLine(models.Model):
     _order = 'sequence, id'
     _check_company_auto = True
 
-    request_id = fields.Many2one('esi.purchase.request', required=True, ondelete='cascade')
-    company_id = fields.Many2one(related='request_id.company_id', store=True, index=True)
-    currency_id = fields.Many2one(related='request_id.currency_id')
-    sequence = fields.Integer(default=10)
+    request_id = fields.Many2one('esi.purchase.request', required=True, ondelete='cascade', string='Solicitud interna')
+    company_id = fields.Many2one(related='request_id.company_id', store=True, index=True, string='Sucursal')
+    currency_id = fields.Many2one(related='request_id.currency_id', string='Moneda')
+    sequence = fields.Integer(default=10, string='Secuencia')
     product_id = fields.Many2one('product.product', string='Producto', required=True, check_company=True, domain="[('purchase_ok', '=', True)]")
     description = fields.Char(string='Descripción', required=True)
     vendor_id = fields.Many2one('res.partner', string='Proveedor', check_company=True)
     quantity = fields.Float(string='Cantidad', default=1, required=True, digits='Product Unit')
-    allowed_uom_ids = fields.Many2many('uom.uom', compute='_compute_allowed_uoms')
+    allowed_uom_ids = fields.Many2many('uom.uom', compute='_compute_allowed_uoms', string='Unidades disponibles')
     uom_id = fields.Many2one('uom.uom', string='Unidad', required=True, domain="[('id', 'in', allowed_uom_ids)]")
     price_unit = fields.Float(string='Precio estimado', digits='Product Price')
     subtotal = fields.Monetary(string='Importe', compute='_compute_subtotal')

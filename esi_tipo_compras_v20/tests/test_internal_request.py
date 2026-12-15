@@ -35,3 +35,11 @@ class TestInternalRequest(TransactionCase):
             request.action_confirm()
         self.assertEqual(request.state, 'draft')
         self.assertFalse(request.order_ids)
+
+    def test_internal_request_report_renders_html(self):
+        request = self.env['esi.purchase.request'].create({'area': 'ALMACÉN'})
+        html, _ = self.env['ir.actions.report']._render_qweb_html(
+            'esi_tipo_compras_v20.action_internal_request_pdf', [request.id])
+        text = html.decode() if isinstance(html, bytes) else html
+        self.assertIn('SOLICITUD INTERNA DE COMPRA', text)
+        self.assertIn(request.name, text)
