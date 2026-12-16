@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
  <record id="picking_branch_transfer" model="ir.ui.view">
  <field name="name">stock.picking.esi.branch.transfer</field><field name="model">stock.picking</field>
@@ -13,5 +14,5 @@
     <field name="esi_transfer_receipt_count" widget="statinfo" string="Recepción de sucursal"/>
    </button>
   </xpath>
- </field></record>
+ <xpath expr="//field[@name='location_id'][@options]" position="attributes"><attribute name="context">{'esi_internal_locations_first': picking_type_code == 'internal', 'search_default_in_location': picking_type_code == 'internal'}</attribute></xpath><xpath expr="//field[@name='location_dest_id'][@options]" position="attributes"><attribute name="context">{'esi_internal_locations_first': picking_type_code == 'internal', 'search_default_in_location': picking_type_code == 'internal'}</attribute></xpath><xpath expr="//field[@name='esi_transfer_location_id']" position="attributes"><attribute name="context">{'esi_internal_locations_first': True, 'search_default_in_location': 1}</attribute></xpath></field></record>
 </odoo>

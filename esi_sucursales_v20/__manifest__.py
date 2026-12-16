@@ -1,15 +1,1 @@
-{'name': 'Sucursales y separación de operaciones',
- 'version': '20.0.3.4.0',
- 'author': 'ESI',
- 'maintainer': 'ESI',
- 'license': 'LGPL-3',
- 'depends': ['sale_stock', 'purchase_stock', 'account', 'stock_account', 'mrp'],
- 'data': ['security/groups.xml',
-          'security/ir.access.csv',
-          'security/branches.xml',
-          'views/company.xml',
-          'views/journal.xml', 'views/branch_transfer.xml'],
- 'application': False,
- 'installable': True,
- 'summary': 'Sucursales nativas, control de diarios y creación en Community '
-            'por compañía con permisos explícitos'}
+{'name': 'Sucursales y separación de operaciones', 'version': '20.0.3.4.1', 'author': 'ESI', 'maintainer': 'ESI', 'license': 'LGPL-3', 'depends': ['sale_stock', 'purchase_stock', 'account', 'stock_account', 'mrp'], 'data': ['security/groups.xml', 'security/ir.access.csv', 'security/branches.xml', 'views/company.xml', 'views/journal.xml', 'views/branch_transfer.xml'], 'application': False, 'installable': True, 'summary': 'Sucursales nativas, control de diarios y creación en Community por compañía con permisos explícitos'}
