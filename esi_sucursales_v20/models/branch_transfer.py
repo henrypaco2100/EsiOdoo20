@@ -38,6 +38,8 @@ class Picking(models.Model):
 
     @api.onchange('esi_transfer_company_id')
     def _onchange_esi_transfer_company(self):
+        if self.esi_transfer_location_id and self.esi_transfer_location_id.company_id == self.esi_transfer_company_id:
+            return
         self.esi_transfer_location_id = False
         if self.esi_transfer_company_id:
             warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.esi_transfer_company_id.id)], limit=1)
