@@ -28,3 +28,9 @@
 
 ## Límites / validación
 Esta versión **NO ha sido ejecutada en una instancia Odoo 20 real**; se han pasado validaciones estáticas Python/XML/CSV/ZIP. Los campos de POS, generación automática de diarios y compatibilidad contable deben comprobarse en una instancia de pruebas. El reporte de resultados y balance es auxiliar para DEMO, no un estado financiero fiscal certificado. No modifica `esi_finanzas_v20`.
+
+## Corrección 20.0.2.0.1 (2026-12-18)
+- Sustituido `security/ir.model.access.csv` por `security/ir.access.csv` con modelo Odoo 20.
+- Los permisos de configuración e informes conservan acceso `cru` (crear, leer, actualizar).
+- Corrige el `KeyError: ir.model.access` que impedía la instalación.
+- La corrección fue verificada de forma estática; instalar en base de pruebas para descubrir eventuales errores siguientes.

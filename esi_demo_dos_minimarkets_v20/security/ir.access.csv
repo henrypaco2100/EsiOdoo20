@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,operation
+access_esi_retail_demo_setup,esi.retail.demo.setup,model_esi_retail_demo_setup,base.group_system,cru
+access_esi_retail_finance_report,esi.retail.finance.report,model_esi_retail_finance_report,account.group_account_invoice,cru
