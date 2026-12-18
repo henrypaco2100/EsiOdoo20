@@ -1,0 +1,29 @@
+<odoo>
+ <record id="view_esi_retail_finance_form" model="ir.ui.view">
+   <field name="name">esi.retail.finance.report.form</field>
+   <field name="model">esi.retail.finance.report</field>
+   <field name="arch" type="xml">
+    <form string="Informes Financieros ESI">
+     <header>
+      <button name="action_consultar" type="object" string="Consultar" class="btn-primary"/>
+      <button name="action_export_pdf" type="object" string="PDF"/>
+      <button name="action_export_excel" type="object" string="Excel"/>
+     </header>
+     <sheet>
+      <group><group><field name="company_id"/><field name="report_type"/>
+         <field name="date_from"/><field name="date_to"/></group>
+       <group><field name="posted_only"/><field name="show_zero"/></group></group>
+      <field name="output_html" widget="html" nolabel="1" readonly="1"/>
+      <field name="download_file" invisible="1"/><field name="download_name" invisible="1"/>
+     </sheet>
+    </form>
+   </field>
+ </record>
+ <record id="action_esi_retail_finance" model="ir.actions.act_window">
+    <field name="name">Balance, Resultados, Diario y Mayor</field>
+    <field name="res_model">esi.retail.finance.report</field>
+    <field name="view_mode">form</field>
+    <field name="target">current</field>
+ </record>
+ <menuitem id="menu_esi_retail_finance" name="Informes financieros" parent="menu_esi_retail_root" action="action_esi_retail_finance" sequence="20" groups="account.group_account_invoice"/>
+</odoo>

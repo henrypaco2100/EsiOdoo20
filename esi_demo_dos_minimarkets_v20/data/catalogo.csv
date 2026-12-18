@@ -1,0 +1,61 @@
+code,branch,name,category,price_bs,reference_uom,purchase_pack,pack_qty,cost_demo_bs
+ESI-MM-001,minimarket,Leche entera 1 L,Lácteos,11,Unidad,Caja,12,8
+ESI-MM-002,minimarket,Leche descremada 1 L,Lácteos,12,Unidad,Caja,12,9
+ESI-MM-003,minimarket,Yogur bebible 1 L,Lácteos,16,Unidad,Caja,12,12
+ESI-MM-004,minimarket,Yogur natural 200 ml,Lácteos,6,Unidad,Caja,24,4
+ESI-MM-005,minimarket,Queso fresco 250 g,Lácteos,17,Unidad,Caja,12,13
+ESI-MM-006,minimarket,Mantequilla 200 g,Lácteos,19,Unidad,Caja,12,15
+ESI-MM-007,minimarket,Pan molde integral 500 g,Panadería,16,Unidad,Paquete,10,12
+ESI-MM-008,minimarket,Pan molde blanco 500 g,Panadería,14,Unidad,Paquete,10,10
+ESI-MM-009,minimarket,Galletas vainilla 6 unidades,Galletas,6,Unidad,Caja,50,4
+ESI-MM-010,minimarket,Galletas chocolate 6 unidades,Galletas,7,Unidad,Caja,50,5
+ESI-MM-011,minimarket,Galletas saladas 100 g,Galletas,5,Unidad,Caja,36,3.5
+ESI-MM-012,minimarket,Wafer chocolate 40 g,Galletas,4,Unidad,Caja,48,2.5
+ESI-MM-013,minimarket,Coca-Cola 2 L,Gaseosas,14,Unidad,Paquete,6,10
+ESI-MM-014,minimarket,Coca-Cola 500 ml,Gaseosas,7,Unidad,Paquete,12,5
+ESI-MM-015,minimarket,Sprite 2 L,Gaseosas,14,Unidad,Paquete,6,10
+ESI-MM-016,minimarket,Fanta naranja 2 L,Gaseosas,14,Unidad,Paquete,6,10
+ESI-MM-017,minimarket,Gaseosa cola 350 ml,Gaseosas,5,Unidad,Paquete,24,3.5
+ESI-MM-018,minimarket,Agua sin gas 600 ml,Aguas,5,Unidad,Paquete,12,3
+ESI-MM-019,minimarket,Agua sin gas 2 L,Aguas,8,Unidad,Paquete,6,5
+ESI-MM-020,minimarket,Agua con gas 600 ml,Aguas,6,Unidad,Paquete,12,4
+ESI-MM-021,minimarket,Jugo durazno 1 L,Jugos,13,Unidad,Caja,12,9
+ESI-MM-022,minimarket,Jugo naranja 1 L,Jugos,13,Unidad,Caja,12,9
+ESI-MM-023,minimarket,Néctar manzana 200 ml,Jugos,5,Unidad,Caja,24,3
+ESI-MM-024,minimarket,Bebida energizante 250 ml,Energizantes,12,Unidad,Caja,24,8
+ESI-MM-025,minimarket,Papas fritas bolsa 100 g,Snacks,9,Unidad,Caja,24,6
+ESI-MM-026,minimarket,Chizitos bolsa 80 g,Snacks,7,Unidad,Caja,30,4.5
+ESI-MM-027,minimarket,Maní tostado 100 g,Snacks,6,Unidad,Caja,24,4
+ESI-MM-028,minimarket,Palitos salados 75 g,Snacks,5,Unidad,Caja,30,3
+ESI-MM-029,minimarket,Chocolate tableta 50 g,Dulces,9,Unidad,Caja,24,6
+ESI-MM-030,minimarket,Caramelos bolsa 100 g,Dulces,8,Unidad,Caja,20,5
+ESI-MM-031,minimarket,Chupetín unidad,Dulces,2,Unidad,Bolsa,100,1.2
+ESI-MM-032,minimarket,Chicle sobre 5 unidades,Dulces,4,Unidad,Caja,40,2.5
+ESI-MM-033,minimarket,Arroz blanco 1 kg,Abarrotes,12,Unidad,Fardo,20,9
+ESI-MM-034,minimarket,Azúcar blanca 1 kg,Abarrotes,9,Unidad,Fardo,20,7
+ESI-MM-035,minimarket,Fideo tallarín 400 g,Abarrotes,8,Unidad,Caja,24,5.5
+ESI-MM-036,minimarket,Aceite vegetal 900 ml,Abarrotes,17,Unidad,Caja,12,13
+ESI-MM-037,minimarket,Harina de trigo 1 kg,Abarrotes,9,Unidad,Fardo,20,6.5
+ESI-MM-038,minimarket,Sal yodada 1 kg,Abarrotes,4,Unidad,Fardo,20,2.5
+ESI-MM-039,minimarket,Avena instantánea 400 g,Abarrotes,12,Unidad,Caja,24,9
+ESI-MM-040,minimarket,Café soluble 100 g,Abarrotes,29,Unidad,Caja,12,22
+ESI-MM-041,minimarket,Té caja 25 sobres,Abarrotes,14,Unidad,Caja,24,10
+ESI-MM-042,minimarket,Atún en lata 170 g,Conservas,16,Unidad,Caja,24,12
+ESI-MM-043,minimarket,Sardinas en lata 155 g,Conservas,12,Unidad,Caja,24,8
+ESI-MM-044,minimarket,Salsa de tomate 200 g,Conservas,6,Unidad,Caja,24,4
+ESI-MM-045,minimarket,Mayonesa sachet 200 g,Conservas,9,Unidad,Caja,24,6
+ESI-MM-046,minimarket,Detergente polvo 500 g,Limpieza,13,Unidad,Caja,24,9
+ESI-MM-047,minimarket,Lavavajillas líquido 500 ml,Limpieza,13,Unidad,Caja,12,9
+ESI-MM-048,minimarket,Jabón de tocador 90 g,Higiene,6,Unidad,Caja,48,4
+ESI-MM-049,minimarket,Papel higiénico 4 rollos,Higiene,16,Unidad,Fardo,12,12
+ESI-MM-050,minimarket,Pasta dental 90 g,Higiene,15,Unidad,Caja,24,11
+ESI-PL-001,polleria,Pollo entero fresco,Pollo entero,15,kg,Bolsa,10,12
+ESI-PL-002,polleria,Pechuga de pollo,Cortes de pollo,15,kg,Bolsa,10,15
+ESI-PL-003,polleria,Pierna de pollo,Cortes de pollo,15,kg,Bolsa,10,13
+ESI-PL-004,polleria,Muslo de pollo,Cortes de pollo,15,kg,Bolsa,10,13
+ESI-PL-005,polleria,Alitas de pollo,Cortes de pollo,15,kg,Bolsa,10,13
+ESI-PL-006,polleria,Encuentro de pollo,Cortes de pollo,15,kg,Bolsa,10,12
+ESI-PL-007,polleria,Pollo trozado,Pollo entero,15,kg,Bolsa,10,12
+ESI-PL-008,polleria,Menudencia de pollo,Menudencias,15,kg,Bolsa,10,10
+ESI-PL-009,polleria,Hígado de pollo,Menudencias,15,kg,Bolsa,10,10
+ESI-PL-010,polleria,Mollejas de pollo,Menudencias,15,kg,Bolsa,10,11

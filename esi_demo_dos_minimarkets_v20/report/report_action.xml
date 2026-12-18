@@ -1,0 +1,23 @@
+<odoo>
+ <record id="action_report_esi_retail_financial" model="ir.actions.report">
+  <field name="name">Informe ESI Retail</field>
+  <field name="model">esi.retail.finance.report</field>
+  <field name="report_type">qweb-pdf</field>
+  <field name="report_name">esi_demo_dos_minimarkets_v20.financial_document</field>
+  <field name="report_file">esi_demo_dos_minimarkets_v20.financial_document</field>
+ </record>
+ <template id="financial_document">
+  <t t-call="web.html_container">
+   <t t-foreach="docs" t-as="doc">
+    <t t-call="web.external_layout">
+     <div class="page">
+      <h2>ESI - Informe financiero</h2>
+      <p><strong>Compañía:</strong> <span t-field="doc.company_id.name"/></p>
+      <p><strong>Período:</strong> <span t-field="doc.date_from"/> — <span t-field="doc.date_to"/></p>
+      <div t-field="doc.output_html"/>
+     </div>
+    </t>
+   </t>
+  </t>
+ </template>
+</odoo>

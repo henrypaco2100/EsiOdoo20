@@ -1,0 +1,31 @@
+<odoo>
+  <record id="view_esi_retail_setup_form" model="ir.ui.view">
+    <field name="name">esi.retail.demo.setup.form</field>
+    <field name="model">esi.retail.demo.setup</field>
+    <field name="arch" type="xml">
+      <form string="Estado de la DEMO ESI">
+        <header>
+          <button name="action_reconfigure" type="object" string="Revisar / completar instalación" class="btn-primary"/>
+          <button name="action_open_pos" type="object" string="Abrir puntos de venta"/>
+          <button name="action_open_products" type="object" string="Ver catálogo (50 + 10 productos)"/>
+        </header>
+        <sheet>
+          <group><field name="name"/><field name="minimarket_company_id" readonly="1"/>
+          <field name="sucursal_2_company_id" readonly="1"/><field name="product_count" readonly="1"/>
+          <field name="pos_count" readonly="1"/></group>
+          <group string="Registro de instalación y advertencias">
+            <field name="setup_log" nolabel="1" readonly="1" widget="text"/>
+          </group>
+          <div class="alert alert-info" role="alert">DEMO para una base de pruebas nueva. Dos unidades operativas: 50 productos disponibles en ambas y 10 cortes de pollo solo en sucursal 2. Cuentas y diarios separados; validar régimen tributario/NIT antes de usar en producción. No modifica los módulos ESI existentes. Fotos ilustrativas, no fotografías comerciales.</div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_esi_retail_setup" model="ir.actions.act_window">
+    <field name="name">Configuración dos Minimarkets</field>
+    <field name="res_model">esi.retail.demo.setup</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_esi_retail_root" name="ESI Demo Retail" sequence="22"/>
+  <menuitem id="menu_esi_retail_setup" name="Instalación y estado" parent="menu_esi_retail_root" action="action_esi_retail_setup" sequence="10" groups="base.group_system"/>
+</odoo>
