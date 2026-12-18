@@ -34,3 +34,11 @@ Esta versión **NO ha sido ejecutada en una instancia Odoo 20 real**; se han pas
 - Los permisos de configuración e informes conservan acceso `cru` (crear, leer, actualizar).
 - Corrige el `KeyError: ir.model.access` que impedía la instalación.
 - La corrección fue verificada de forma estática; instalar en base de pruebas para descubrir eventuales errores siguientes.
+
+
+## Correcciones 20.0.2.0.2
+- Eliminado `report_file` de `ir.actions.report`, campo rechazado por Odoo 20.
+- Se conserva `report_name` como identificador de plantilla QWeb.
+- Archivo de seguridad Odoo 20: `security/ir.access.csv`.
+- Comprobaciones sin servidor: XML, Python, CSV y estructura del ZIP.
+- La instalación efectiva y los reportes PDF requieren prueba en Odoo 20 real.

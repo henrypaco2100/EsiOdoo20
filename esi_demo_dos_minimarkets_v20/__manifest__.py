@@ -1,6 +1,6 @@
 {
     'name': 'ESI DEMO - Dos Minimarkets (pollo solo sucursal 2)',
-    'version': '20.0.2.0.1',
+    'version': '20.0.2.0.2',
     'summary': 'Dos minimarkets, 50 productos compartidos + 10 de pollo, empaques, POS y reportes contables de asientos reales',
     'category': 'Sales/Point of Sale',
     'author': 'ESI Bolivia',
