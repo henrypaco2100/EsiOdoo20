@@ -1,10 +1,10 @@
-import base64
 import html
 import io
 from collections import defaultdict
 from datetime import date
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.binary import BinaryBytes
 
 class EsiRetailFinanceReport(models.TransientModel):
     _name='esi.retail.finance.report'
@@ -158,7 +158,7 @@ class EsiRetailFinanceReport(models.TransientModel):
             for c,v in enumerate(row):sheet.write(r,c,str(v),fmt if r==3 else None)
         sheet.set_column(0,0,21);sheet.set_column(1,2,39);sheet.set_column(3,7,18)
         workbook.close();buffer.seek(0)
-        self.write({'download_file':base64.b64encode(buffer.read()),'download_name':'ESI_%s_%s.xlsx'%(self.report_type,self.company_id.id)})
+        self.write({'download_file':BinaryBytes(buffer.read(), filename='informe_esi.xlsx'),'download_name':'ESI_%s_%s.xlsx'%(self.report_type,self.company_id.id)})
         return {'type':'ir.actions.act_url','url':'/web/content/?model=%s&id=%s&field=download_file&filename_field=download_name&download=true'%(self._name,self.id),'target':'self'}
 
     def action_export_pdf(self):

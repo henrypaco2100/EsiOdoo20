@@ -42,3 +42,10 @@ Esta versión **NO ha sido ejecutada en una instancia Odoo 20 real**; se han pas
 - Archivo de seguridad Odoo 20: `security/ir.access.csv`.
 - Comprobaciones sin servidor: XML, Python, CSV y estructura del ZIP.
 - La instalación efectiva y los reportes PDF requieren prueba en Odoo 20 real.
+
+
+## Correcciones v20.0.2.0.3 (Odoo 20)
+- Imágenes: se escriben en `product.template.image_1920` mediante `odoo.tools.binary.BinaryBytes`, no con `bytes` base64. Corrige `TypeError: use BinaryValue instead of bytes` en `post_init_hook`.
+- Exportación Excel de informes: usa igualmente `BinaryBytes` para `download_file`.
+- Mantiene ajustes previos de `security/ir.access.csv` y eliminación de `report_file`.
+- Verificaciones estáticas realizadas: sintaxis Python, parseo XML, manifiesto, imágenes del catálogo e integridad ZIP. **No se ha validado una instalación end-to-end en Odoo 20 real.**

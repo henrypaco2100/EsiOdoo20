@@ -1,9 +1,9 @@
-import base64
 import csv
 import logging
 from pathlib import Path
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
+from odoo.tools.binary import BinaryBytes
 
 _logger = logging.getLogger(__name__)
 
@@ -117,7 +117,7 @@ class EsiRetailDemoSetup(models.Model):
             if 'pos_categ_ids' in product_model._fields: vals['pos_categ_ids']=[(6,0,[pcats[row['category']].id])]
             if 'pos_categ_id' in product_model._fields: vals['pos_categ_id']=pcats[row['category']].id
             image_file=root/'static'/'img'/(('mm_' if row['branch']=='minimarket' else 'pl_')+row['code'][-3:]+'.png')
-            if image_file.exists(): vals['image_1920']=base64.b64encode(image_file.read_bytes())
+            if image_file.exists(): vals['image_1920'] = BinaryBytes(image_file.read_bytes(), filename=image_file.name)
             product=product_model.create(vals)
             # Cost is set as illustrative purchase reference. AVCO comes from actual receipts.
             try:
